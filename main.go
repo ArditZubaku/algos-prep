@@ -1,15 +1,19 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/ArditZubaku/algos-prep/src/anagrams"
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
 	"github.com/ArditZubaku/algos-prep/src/max"
 	mostfreqchar "github.com/ArditZubaku/algos-prep/src/mostFreqChar"
+	pairsum "github.com/ArditZubaku/algos-prep/src/pairSum"
 )
 
 func main() {
-	println(max.Main([]int{1, -5, 2, -4, 0, 10, 1, 12}))
-	println(isPrime.Main(71))
-	println(anagrams.Main("the eyes", "they see"))
-	println(mostfreqchar.Main("potato"))
+	fmt.Println(max.Main([]int{1, -5, 2, -4, 0, 10, 1, 12}))    // 12
+	fmt.Println(isPrime.Main(71))                               // true
+	fmt.Println(anagrams.Main("the eyes", "they see"))          // true
+	fmt.Println(mostfreqchar.Main("potato"))                    // o
+	fmt.Printf("%+v", pairsum.Main([]int{4, 7, 9, 2, 5, 1}, 3)) // [3, 5]
 }
