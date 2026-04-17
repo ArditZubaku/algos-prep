@@ -7,13 +7,15 @@ import (
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
 	"github.com/ArditZubaku/algos-prep/src/max"
 	mostfreqchar "github.com/ArditZubaku/algos-prep/src/mostFreqChar"
+	pairproduct "github.com/ArditZubaku/algos-prep/src/pairProduct"
 	pairsum "github.com/ArditZubaku/algos-prep/src/pairSum"
 )
 
 func main() {
-	fmt.Println(max.Main([]int{1, -5, 2, -4, 0, 10, 1, 12}))    // 12
-	fmt.Println(isPrime.Main(71))                               // true
-	fmt.Println(anagrams.Main("the eyes", "they see"))          // true
-	fmt.Println(mostfreqchar.Main("potato"))                    // o
-	fmt.Printf("%+v", pairsum.Main([]int{4, 7, 9, 2, 5, 1}, 3)) // [3, 5]
+	fmt.Println(max.Main([]int{1, -5, 2, -4, 0, 10, 1, 12}))          // 12
+	fmt.Println(isPrime.Main(71))                                     // true
+	fmt.Println(anagrams.Main("the eyes", "they see"))                // true
+	fmt.Println(mostfreqchar.Main("potato"))                          // o
+	fmt.Printf("%+v\n", pairsum.Main([]int{4, 7, 9, 2, 5, 1}, 3))     // [3, 5]
+	fmt.Printf("%+v\n", pairproduct.Main([]int{4, 7, 9, 2, 5, 1}, 5)) // [4, 5]
 }
