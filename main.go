@@ -6,6 +6,7 @@ import (
 	"github.com/ArditZubaku/algos-prep/src/anagrams"
 	"github.com/ArditZubaku/algos-prep/src/intersection"
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
+	linkedlistvalues "github.com/ArditZubaku/algos-prep/src/linkedListValues"
 	"github.com/ArditZubaku/algos-prep/src/max"
 	mostfreqchar "github.com/ArditZubaku/algos-prep/src/mostFreqChar"
 	pairproduct "github.com/ArditZubaku/algos-prep/src/pairProduct"
@@ -23,4 +24,5 @@ func main() {
 	fmt.Printf("%+v\n", intersection.Main([]int{4, 2, 1}, []int{1, 2, 4, 6})) // [1,2,4]
 	fmt.Println(sumnumrecursive.Main(1, 2, 3, 4, 5))                          // 15
 	fmt.Println(sumnumrecursive.Main(1))                                      // 1
+	fmt.Println(linkedlistvalues.Main())
 }
