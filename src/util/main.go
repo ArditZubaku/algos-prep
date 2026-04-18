@@ -1,5 +1,7 @@
 package util
 
+import "fmt"
+
 type Node[T any] struct {
 	Value T
 	Next  *Node[T]
@@ -26,4 +28,32 @@ func CreateNodes[T any](values ...T) *Node[T] {
 	}
 
 	return head
+}
+
+func Traverse[T any](head *Node[T]) {
+	current := head
+
+	// Print first
+	switch v := any(current.Value).(type) {
+	case rune:
+		fmt.Printf("%s", string(v))
+	case int:
+		fmt.Printf("%d", v)
+	}
+
+	// Move the needle
+	current = current.Next
+
+	// Continue with the rest
+	for current != nil {
+		// GoLang shyt because of the generics
+		switch v := any(current.Value).(type) {
+		case rune:
+			fmt.Printf(" -> %s", string(v))
+		case int:
+			fmt.Printf(" -> %d", v)
+		}
+		current = current.Next
+	}
+	fmt.Println()
 }
