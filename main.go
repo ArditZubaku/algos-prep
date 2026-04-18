@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/ArditZubaku/algos-prep/src/anagrams"
+	getnodevalue "github.com/ArditZubaku/algos-prep/src/getNodeValue"
 	"github.com/ArditZubaku/algos-prep/src/intersection"
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
 	linkedlistfind "github.com/ArditZubaku/algos-prep/src/linkedListFind"
@@ -34,4 +35,6 @@ func main() {
 	fmt.Println(linkedlistfind.Main(util.CreateNodes(5, 2, 3, 4), 1))          // false
 	fmt.Println(linkedlistfind.MainRecursive(util.CreateNodes(1, 2, 3, 4), 1)) // true
 	fmt.Println(linkedlistfind.MainRecursive(util.CreateNodes(5, 2, 3, 4), 1)) // false
+	fmt.Println(getnodevalue.Main(util.CreateNodes(5, 2, 3, 4), 1))            // 2 (found value at index 1)
+	fmt.Println(getnodevalue.Main(util.CreateNodes(5, 2, 3, 4), 10))           // -1 (not found)
 }
