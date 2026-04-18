@@ -1,5 +1,11 @@
 package util
 
+import (
+	"fmt"
+	"math"
+	"strings"
+)
+
 type BinaryNode[T any] struct {
 	Value T
 	Left  *BinaryNode[T]
@@ -14,8 +20,8 @@ func newBinaryNode[T any](val T) *BinaryNode[T] {
 	}
 }
 
-// CreateBinaryNodes - Builds a binary tree in level-order (BFS)
-func CreateBinaryNodes[T any](values ...T) *BinaryNode[T] {
+// CreateBinaryTree - Builds a binary tree in level-order (BFS)
+func CreateBinaryTree[T any](values ...T) *BinaryNode[T] {
 	if len(values) == 0 {
 		return nil
 	}
@@ -44,4 +50,89 @@ func CreateBinaryNodes[T any](values ...T) *BinaryNode[T] {
 	}
 
 	return root
+}
+
+func PrintTree[T any](root *BinaryNode[T]) {
+	h := height(root)
+	if h == 0 {
+		return
+	}
+
+	queue := []*BinaryNode[T]{root}
+
+	for level := range h {
+		levelSize := len(queue)
+
+		// spacing calculation
+		spacesBetween := int(math.Pow(2, float64(h-level))) - 1
+		spacesFront := spacesBetween / 2
+
+		// print node values
+		var line strings.Builder
+		line.WriteString(strings.Repeat(" ", spacesFront))
+		nextQueue := []*BinaryNode[T]{}
+
+		for i := range levelSize {
+			node := queue[i]
+			if node != nil {
+				// Use fmt.Fprintf(...) instead of WriteString(fmt.Sprintf(...))
+				fmt.Fprintf(&line, "%v", node.Value)
+				nextQueue = append(nextQueue, node.Left, node.Right)
+			} else {
+				line.WriteString(" ")
+				nextQueue = append(nextQueue, nil, nil)
+			}
+
+			if i < levelSize-1 {
+				line.WriteString(strings.Repeat(" ", spacesBetween))
+			}
+		}
+
+		fmt.Println(line.String())
+
+		// print branches (/ \)
+		if level < h-1 {
+			var sb strings.Builder
+
+			for i := range levelSize {
+				sb.WriteString(strings.Repeat(" ", spacesFront-1))
+
+				if queue[i] != nil {
+					if queue[i].Left != nil {
+						sb.WriteByte('/')
+					} else {
+						sb.WriteByte(' ')
+					}
+
+					sb.WriteByte(' ')
+
+					if queue[i].Right != nil {
+						sb.WriteByte('\\')
+					} else {
+						sb.WriteByte(' ')
+					}
+				} else {
+					sb.WriteString("   ")
+				}
+
+				sb.WriteString(strings.Repeat(" ", spacesBetween))
+			}
+
+			fmt.Println(sb.String())
+		}
+
+		queue = nextQueue
+	}
+}
+
+func height[T any](node *BinaryNode[T]) int {
+	if node == nil {
+		return 0
+	}
+	left := height(node.Left)
+	right := height(node.Right)
+	if left > right {
+		return left + 1
+	}
+	return right + 1
 }

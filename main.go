@@ -43,4 +43,5 @@ func main() {
 	util.Traverse(reverselist.MainRecursive(util.CreateNodes(1, 2, 3), nil))                             // [3,2,1]
 	util.Traverse(zipperlist.Main(util.CreateNodes('A', 'B', 'C'), util.CreateNodes('Q', 'R')))          // A->Q->B->R->C
 	util.Traverse(zipperlist.MainRecursive(util.CreateNodes('A', 'B', 'C'), util.CreateNodes('Q', 'R'))) // A->Q->B->R->C
+	util.PrintTree(util.CreateBinaryTree(1, 2, 3, 4, 5))
 }
