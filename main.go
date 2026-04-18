@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/ArditZubaku/algos-prep/src/anagrams"
+	depthfirstvalues "github.com/ArditZubaku/algos-prep/src/depthFirstValues"
 	getnodevalue "github.com/ArditZubaku/algos-prep/src/getNodeValue"
 	"github.com/ArditZubaku/algos-prep/src/intersection"
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
@@ -43,5 +44,8 @@ func main() {
 	util.Traverse(reverselist.MainRecursive(util.CreateNodes(1, 2, 3), nil))                             // [3,2,1]
 	util.Traverse(zipperlist.Main(util.CreateNodes('A', 'B', 'C'), util.CreateNodes('Q', 'R')))          // A->Q->B->R->C
 	util.Traverse(zipperlist.MainRecursive(util.CreateNodes('A', 'B', 'C'), util.CreateNodes('Q', 'R'))) // A->Q->B->R->C
-	util.PrintTree(util.CreateBinaryTree(1, 2, 3, 4, 5))
+	util.PrintTree(util.CreateBinaryTree(1, 2, 3, 4, 5))                                                 // prints the tree
+	tree := util.CreateBinaryTree('a', 'b', 'c', 'd', 'e', 'f')                                          //
+	util.PrintTree(tree)                                                                                 // prints the tree
+	fmt.Printf("%c", depthfirstvalues.Main(tree))                                                        // a b d e c f
 }
