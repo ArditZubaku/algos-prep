@@ -18,6 +18,7 @@ import (
 	reverselist "github.com/ArditZubaku/algos-prep/src/reverseList"
 	sumlist "github.com/ArditZubaku/algos-prep/src/sumList"
 	sumnumrecursive "github.com/ArditZubaku/algos-prep/src/sumNumRecursive"
+	treeincludes "github.com/ArditZubaku/algos-prep/src/treeIncludes"
 	treesum "github.com/ArditZubaku/algos-prep/src/treeSum"
 	"github.com/ArditZubaku/algos-prep/src/util"
 	zipperlist "github.com/ArditZubaku/algos-prep/src/zipperList"
@@ -54,5 +55,8 @@ func main() {
 	fmt.Printf("%c\n", breadthfirstvalues.Main2(tree))                                                   // a b c d e f
 	numTree := util.CreateBinaryTree(1, 2, 3, 4, 5)                                                      //
 	util.PrintTree(numTree)                                                                              //
-	fmt.Printf("%d\n", treesum.Main(numTree))                                                            //15                                                         // a b c d e f
+	fmt.Printf("%d\n", treesum.Main(numTree))                                                            // 15
+	fmt.Printf("%t\n", treeincludes.BFS(numTree, 5))                                                     // true
+	fmt.Printf("%t\n", treeincludes.DFS(numTree, 5))                                                     // true
+	fmt.Printf("%t\n", treeincludes.Recursive(numTree, 5))                                               // true
 }
