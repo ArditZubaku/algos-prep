@@ -48,3 +48,29 @@ func Main(head1 Node, head2 Node) Node {
 
 	return head1
 }
+
+// Time: O(min(n,m))
+// Space: O(n)
+func MainRecursive(head1 Node, head2 Node) Node {
+	if head1 == nil && head2 == nil {
+		return nil
+	}
+
+	// If any of the lists is longer than the other
+	// just attach the rest of it to the tail
+	if head1 == nil {
+		return head2
+	}
+
+	if head2 == nil {
+		return head1
+	}
+
+	next1 := head1.Next
+	next2 := head2.Next
+
+	head1.Next = head2
+	head2.Next = MainRecursive(next1, next2)
+
+	return head1
+}
