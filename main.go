@@ -19,6 +19,7 @@ import (
 	sumlist "github.com/ArditZubaku/algos-prep/src/sumList"
 	sumnumrecursive "github.com/ArditZubaku/algos-prep/src/sumNumRecursive"
 	treeincludes "github.com/ArditZubaku/algos-prep/src/treeIncludes"
+	treeminvalue "github.com/ArditZubaku/algos-prep/src/treeMinValue"
 	treesum "github.com/ArditZubaku/algos-prep/src/treeSum"
 	"github.com/ArditZubaku/algos-prep/src/util"
 	zipperlist "github.com/ArditZubaku/algos-prep/src/zipperList"
@@ -59,4 +60,7 @@ func main() {
 	fmt.Printf("%t\n", treeincludes.BFS(numTree, 5))                                                     // true
 	fmt.Printf("%t\n", treeincludes.DFS(numTree, 5))                                                     // true
 	fmt.Printf("%t\n", treeincludes.Recursive(numTree, 5))                                               // true
+	fmt.Printf("%d\n", treeminvalue.BFS(numTree))                                                        // 1
+	fmt.Printf("%d\n", treeminvalue.DFS(numTree))                                                        // 1
+	fmt.Printf("%d\n", treeminvalue.Recursive(numTree))                                                  // 1
 }
