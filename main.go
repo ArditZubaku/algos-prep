@@ -11,6 +11,7 @@ import (
 	mostfreqchar "github.com/ArditZubaku/algos-prep/src/mostFreqChar"
 	pairproduct "github.com/ArditZubaku/algos-prep/src/pairProduct"
 	pairsum "github.com/ArditZubaku/algos-prep/src/pairSum"
+	sumlist "github.com/ArditZubaku/algos-prep/src/sumList"
 	sumnumrecursive "github.com/ArditZubaku/algos-prep/src/sumNumRecursive"
 )
 
@@ -24,5 +25,7 @@ func main() {
 	fmt.Printf("%+v\n", intersection.Main([]int{4, 2, 1}, []int{1, 2, 4, 6})) // [1,2,4]
 	fmt.Println(sumnumrecursive.Main(1, 2, 3, 4, 5))                          // 15
 	fmt.Println(sumnumrecursive.Main(1))                                      // 1
-	fmt.Println(linkedlistvalues.Main())
+	fmt.Println(linkedlistvalues.Main())                                      // [A B C D]
+	fmt.Println(sumlist.Main(sumlist.CreateNodes()))                          // 10
+	fmt.Println(sumlist.MainRecursive(sumlist.CreateNodes()))                 // 10
 }
