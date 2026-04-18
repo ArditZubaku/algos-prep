@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/ArditZubaku/algos-prep/src/anagrams"
+	breadthfirstvalues "github.com/ArditZubaku/algos-prep/src/breadthFirstValues"
 	depthfirstvalues "github.com/ArditZubaku/algos-prep/src/depthFirstValues"
 	getnodevalue "github.com/ArditZubaku/algos-prep/src/getNodeValue"
 	"github.com/ArditZubaku/algos-prep/src/intersection"
@@ -47,5 +48,7 @@ func main() {
 	util.PrintTree(util.CreateBinaryTree(1, 2, 3, 4, 5))                                                 // prints the tree
 	tree := util.CreateBinaryTree('a', 'b', 'c', 'd', 'e', 'f')                                          //
 	util.PrintTree(tree)                                                                                 // prints the tree
-	fmt.Printf("%c", depthfirstvalues.Main(tree))                                                        // a b d e c f
+	fmt.Printf("%c\n", depthfirstvalues.Main(tree))                                                      // a b d e c f
+	fmt.Printf("%c\n", breadthfirstvalues.Main(tree))                                                    // a b c d e f
+	fmt.Printf("%c\n", breadthfirstvalues.Main2(tree))                                                   // a b c d e f
 }
