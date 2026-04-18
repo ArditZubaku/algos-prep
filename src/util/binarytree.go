@@ -75,8 +75,14 @@ func PrintTree[T any](root *BinaryNode[T]) {
 		for i := range levelSize {
 			node := queue[i]
 			if node != nil {
-				// Use fmt.Fprintf(...) instead of WriteString(fmt.Sprintf(...))
-				fmt.Fprintf(&line, "%v", node.Value)
+				var format string
+				switch any(node.Value).(type) {
+				case rune:
+					format = "%c"
+				default:
+					format = "%v"
+				}
+				fmt.Fprintf(&line, format, node.Value)
 				nextQueue = append(nextQueue, node.Left, node.Right)
 			} else {
 				line.WriteString(" ")

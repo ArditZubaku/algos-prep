@@ -43,7 +43,7 @@ func traverse[T any](head *Node[T]) {
 		// GoLang shyt because of the generics
 		switch v := any(current.value).(type) {
 		case rune:
-			fmt.Printf("%v -> ", string(v))
+			fmt.Printf("%c -> ", v)
 		}
 		current = current.next
 	}

@@ -36,7 +36,7 @@ func Traverse[T any](head *Node[T]) {
 	// Print first
 	switch v := any(current.Value).(type) {
 	case rune:
-		fmt.Printf("%s", string(v))
+		fmt.Printf("%c", v)
 	case int:
 		fmt.Printf("%d", v)
 	}
@@ -49,7 +49,7 @@ func Traverse[T any](head *Node[T]) {
 		// GoLang shyt because of the generics
 		switch v := any(current.Value).(type) {
 		case rune:
-			fmt.Printf(" -> %s", string(v))
+			fmt.Printf(" -> %c", v)
 		case int:
 			fmt.Printf(" -> %d", v)
 		}
