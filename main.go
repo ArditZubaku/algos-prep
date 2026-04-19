@@ -23,6 +23,7 @@ import (
 	treeincludes "github.com/ArditZubaku/algos-prep/src/treeIncludes"
 	treeminvalue "github.com/ArditZubaku/algos-prep/src/treeMinValue"
 	treesum "github.com/ArditZubaku/algos-prep/src/treeSum"
+	undirectedgraphpath "github.com/ArditZubaku/algos-prep/src/undirectedGraphPath"
 	"github.com/ArditZubaku/algos-prep/src/util"
 	zipperlist "github.com/ArditZubaku/algos-prep/src/zipperList"
 )
@@ -72,5 +73,6 @@ func main() {
 	util.GraphBreadthFirstPrint(util.TestGraph, "a")                                                     //
 	fmt.Println(graphhaspath.BFS(util.TestGraph, "a", "d"))                                              // true
 	fmt.Println(graphhaspath.Recursive(util.TestGraph, "a", "d"))                                        // true
+	fmt.Println(undirectedgraphpath.Main())                                                              // true
 	print("finish")
 }
