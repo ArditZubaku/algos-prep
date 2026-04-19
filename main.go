@@ -67,5 +67,7 @@ func main() {
 	fmt.Printf("%d\n", maxroottoleafpathsum.Recursive(util.CreateBinaryTree(1, 2, 3, 4, 5)))             // 8
 	util.GraphDepthFirstPrint(util.TestGraph, "a")
 	util.GraphDepthFirstRecursivePrint(util.TestGraph, "a")
+	fmt.Println()
+	util.GraphBreadthFirstPrint(util.TestGraph, "a")
 	print("finish")
 }
