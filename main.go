@@ -12,6 +12,7 @@ import (
 	linkedlistfind "github.com/ArditZubaku/algos-prep/src/linkedListFind"
 	linkedlistvalues "github.com/ArditZubaku/algos-prep/src/linkedListValues"
 	"github.com/ArditZubaku/algos-prep/src/max"
+	maxroottoleafpathsum "github.com/ArditZubaku/algos-prep/src/maxRootToLeafPathSum"
 	mostfreqchar "github.com/ArditZubaku/algos-prep/src/mostFreqChar"
 	pairproduct "github.com/ArditZubaku/algos-prep/src/pairProduct"
 	pairsum "github.com/ArditZubaku/algos-prep/src/pairSum"
@@ -63,4 +64,5 @@ func main() {
 	fmt.Printf("%d\n", treeminvalue.BFS(numTree))                                                        // 1
 	fmt.Printf("%d\n", treeminvalue.DFS(numTree))                                                        // 1
 	fmt.Printf("%d\n", treeminvalue.Recursive(numTree))                                                  // 1
+	fmt.Printf("%d\n", maxroottoleafpathsum.Recursive(util.CreateBinaryTree(1, 2, 3, 4, 5)))             // 8
 }
