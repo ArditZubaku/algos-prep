@@ -1,6 +1,9 @@
 package lrucache
 
-import "container/list"
+import (
+	"container/list"
+	"sync"
+)
 
 type Item[K comparable, V Value] struct {
 	key   K
@@ -9,12 +12,13 @@ type Item[K comparable, V Value] struct {
 
 type LRUCache[K comparable, V Value] struct {
 	list     *list.List
+	mu       sync.RWMutex
 	items    map[K]*list.Element
 	capacity int64 // how big the cache should be
 	size     int64 // how much the cache currently has
 }
 
-func New[K comparable, V Value](capacity int64) *LRUCache[K, V] {
+func New[K comparable, V Value](capacity int64) Cache[K, V] {
 	return &LRUCache[K, V]{
 		capacity: capacity,
 		size:     0,
@@ -25,6 +29,9 @@ func New[K comparable, V Value](capacity int64) *LRUCache[K, V] {
 }
 
 func (c *LRUCache[K, V]) Get(key K) (V, bool) {
+	c.mu.RLock()
+	defer c.mu.RUnlock()
+
 	element := c.items[key]
 	if element == nil {
 		var zero V
@@ -37,6 +44,9 @@ func (c *LRUCache[K, V]) Get(key K) (V, bool) {
 }
 
 func (c *LRUCache[K, V]) Put(key K, value V) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+
 	if element := c.items[key]; element != nil {
 		// update the key
 		item := element.Value.(*Item[K, V])
