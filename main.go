@@ -5,6 +5,7 @@ import (
 
 	"github.com/ArditZubaku/algos-prep/src/anagrams"
 	breadthfirstvalues "github.com/ArditZubaku/algos-prep/src/breadthFirstValues"
+	connectedcomponentscount "github.com/ArditZubaku/algos-prep/src/connectedComponentsCount"
 	depthfirstvalues "github.com/ArditZubaku/algos-prep/src/depthFirstValues"
 	getnodevalue "github.com/ArditZubaku/algos-prep/src/getNodeValue"
 	graphhaspath "github.com/ArditZubaku/algos-prep/src/graphHasPath"
@@ -74,5 +75,6 @@ func main() {
 	fmt.Println(graphhaspath.BFS(util.TestGraph, "a", "d"))                                              // true
 	fmt.Println(graphhaspath.Recursive(util.TestGraph, "a", "d"))                                        // true
 	fmt.Println(undirectedgraphpath.Main())                                                              // true
+	fmt.Println(connectedcomponentscount.Main(util.TestGraph))                                           // 3
 	print("finish")
 }
