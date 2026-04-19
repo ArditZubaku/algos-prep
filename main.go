@@ -11,6 +11,7 @@ import (
 	graphhaspath "github.com/ArditZubaku/algos-prep/src/graphHasPath"
 	"github.com/ArditZubaku/algos-prep/src/intersection"
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
+	lfucache "github.com/ArditZubaku/algos-prep/src/lfuCache"
 	linkedlistfind "github.com/ArditZubaku/algos-prep/src/linkedListFind"
 	linkedlistvalues "github.com/ArditZubaku/algos-prep/src/linkedListValues"
 	lrucache "github.com/ArditZubaku/algos-prep/src/lruCache"
@@ -77,6 +78,11 @@ func main() {
 	fmt.Println(graphhaspath.Recursive(util.TestGraph, "a", "d"))                                        // true
 	fmt.Println(undirectedgraphpath.Main())                                                              // true
 	fmt.Println(connectedcomponentscount.Main(util.TestGraph))                                           // 3
+	fmt.Println("---LRU CACHE---")
 	lrucache.Main()
+	fmt.Println("---------------")
+	fmt.Println("---LFU CACHE---")
+	lfucache.Main()
+	fmt.Println("---------------")
 	print("finish")
 }
