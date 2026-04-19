@@ -21,7 +21,7 @@ func DFS(root Node) int {
 		top := len(stack) - 1
 
 		current := stack[top] // read
-		stack := stack[:top]  // pop
+		stack = stack[:top]   // pop
 
 		if current.Value < minimum {
 			minimum = current.Value
@@ -31,8 +31,8 @@ func DFS(root Node) int {
 			stack = append(stack, current.Right)
 		}
 
-		if current.Right != nil {
-			stack = append(stack, current.Right)
+		if current.Left != nil {
+			stack = append(stack, current.Left)
 		}
 	}
 
