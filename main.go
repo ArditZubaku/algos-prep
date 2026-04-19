@@ -7,6 +7,7 @@ import (
 	breadthfirstvalues "github.com/ArditZubaku/algos-prep/src/breadthFirstValues"
 	depthfirstvalues "github.com/ArditZubaku/algos-prep/src/depthFirstValues"
 	getnodevalue "github.com/ArditZubaku/algos-prep/src/getNodeValue"
+	graphhaspath "github.com/ArditZubaku/algos-prep/src/graphHasPath"
 	"github.com/ArditZubaku/algos-prep/src/intersection"
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
 	linkedlistfind "github.com/ArditZubaku/algos-prep/src/linkedListFind"
@@ -65,9 +66,11 @@ func main() {
 	fmt.Printf("%d\n", treeminvalue.DFS(numTree))                                                        // 1
 	fmt.Printf("%d\n", treeminvalue.Recursive(numTree))                                                  // 1
 	fmt.Printf("%d\n", maxroottoleafpathsum.Recursive(util.CreateBinaryTree(1, 2, 3, 4, 5)))             // 8
-	util.GraphDepthFirstPrint(util.TestGraph, "a")
-	util.GraphDepthFirstRecursivePrint(util.TestGraph, "a")
-	fmt.Println()
-	util.GraphBreadthFirstPrint(util.TestGraph, "a")
+	util.GraphDepthFirstPrint(util.TestGraph, "a")                                                       //
+	util.GraphDepthFirstRecursivePrint(util.TestGraph, "a")                                              //
+	fmt.Println()                                                                                        //
+	util.GraphBreadthFirstPrint(util.TestGraph, "a")                                                     //
+	fmt.Println(graphhaspath.BFS(util.TestGraph, "a", "d"))                                              // true
+	fmt.Println(graphhaspath.Recursive(util.TestGraph, "a", "d"))                                        // true
 	print("finish")
 }
