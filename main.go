@@ -13,6 +13,7 @@ import (
 	"github.com/ArditZubaku/algos-prep/src/isPrime"
 	linkedlistfind "github.com/ArditZubaku/algos-prep/src/linkedListFind"
 	linkedlistvalues "github.com/ArditZubaku/algos-prep/src/linkedListValues"
+	lrucache "github.com/ArditZubaku/algos-prep/src/lruCache"
 	"github.com/ArditZubaku/algos-prep/src/max"
 	maxroottoleafpathsum "github.com/ArditZubaku/algos-prep/src/maxRootToLeafPathSum"
 	mostfreqchar "github.com/ArditZubaku/algos-prep/src/mostFreqChar"
@@ -76,5 +77,6 @@ func main() {
 	fmt.Println(graphhaspath.Recursive(util.TestGraph, "a", "d"))                                        // true
 	fmt.Println(undirectedgraphpath.Main())                                                              // true
 	fmt.Println(connectedcomponentscount.Main(util.TestGraph))                                           // 3
+	lrucache.Main()
 	print("finish")
 }
